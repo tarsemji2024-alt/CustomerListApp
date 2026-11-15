@@ -8,26 +8,24 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Code लाओ
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Java 17 लगाओ
+      - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: '17'
 
-      - name: Gradle लगाओ
-        uses: gradle/actions/setup-gradle@v3
-        with:
-          gradle-version: 8.2
+      - name: Build Debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
-      - name: APK बनाओ
-        run: gradle assembleDebug
-
-      - name: APK सेव करो
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: customer-list-apk
+          name: CustomerListApp-APK
           path: app/build/outputs/apk/debug/app-debug.apk
