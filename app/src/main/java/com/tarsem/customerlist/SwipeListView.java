@@ -1,4 +1,4 @@
-package com.tarsem.customerlist;
+package com.tarsem.reddata;
 
 import android.content.Context;
 import android.util.AttributeSet;
