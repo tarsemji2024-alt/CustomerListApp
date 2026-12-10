@@ -1,9 +1,9 @@
 plugins { id 'com.android.application' }
 android {
-    namespace 'com.tarsem.customerlist'
+    namespace 'com.tarsem.jiocustomer'
     compileSdk 34
     defaultConfig {
-        applicationId "com.tarsem.customerlist"
+        applicationId "com.tarsem.jiocustomer"
         minSdk 21
         targetSdk 34
         versionCode 1
